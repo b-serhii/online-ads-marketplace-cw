@@ -48,9 +48,9 @@ async def require_admin(user: User = Depends(get_current_user)) -> User:
 
 
 @router.get("/stats")
-async def get_admin_stats(db: AsyncSession = Depends(get_db)):
+async def get_admin_stats(db: AsyncSession = Depends(get_db), _: User = Depends(require_admin)):
     users_count = await db.execute(select(func.count(User.id)))
-    ads_count = await db.execute(select(func.count(Ad.id)))
+    ads_count = await db.execute(select(func.count(Ad.id)).where(Ad.is_active.is_(True)))
     admins_count = await db.execute(select(func.count(User.id)).where(User.is_admin == True))
 
     return {

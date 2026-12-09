@@ -63,7 +63,7 @@ async def get_all_ads(db: AsyncSession = Depends(get_db)):
 # 2. Окреме оголошення по ID
 @router.get("/{ad_id}", response_model=AdResponse)
 async def get_ad(ad_id: int, db: AsyncSession = Depends(get_db)):
-    query = select(Ad, User).join(User, Ad.user_id == User.id).where(Ad.id == ad_id)
+    query = select(Ad, User).join(User, Ad.user_id == User.id).where(Ad.id == ad_id, Ad.is_active.is_(True))
     result = await db.execute(query)
     row = result.first()
 
@@ -90,7 +90,7 @@ async def get_my_ads(
 async def create_ad(
         title: str = Form(...),
         description: str = Form(...),
-        price: float = Form(...),
+        price: float = Form(..., ge=0, allow_inf_nan=False),
         category: str = Form(...),
         images: List[UploadFile] = File(None),
         db: AsyncSession = Depends(get_db),
@@ -126,7 +126,7 @@ async def update_ad(
         ad_id: int,
         title: str = Form(...),
         description: str = Form(...),
-        price: float = Form(...),
+        price: float = Form(..., ge=0, allow_inf_nan=False),
         category: str = Form(...),
         images: List[UploadFile] = File(None),
         db: AsyncSession = Depends(get_db),

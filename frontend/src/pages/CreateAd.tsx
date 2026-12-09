@@ -10,6 +10,8 @@ import CloudUploadRoundedIcon from '@mui/icons-material/CloudUploadRounded';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 
+import { suggestCategory } from '../services/category';
+
 const CATEGORIES = [
     "Електроніка",
     "Транспорт",
@@ -37,6 +39,8 @@ export default function CreateAd() {
         price: '',
         category: CATEGORIES[0]
     });
+
+    const suggestion = suggestCategory(form.title, form.description);
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files) {
@@ -176,6 +180,11 @@ export default function CreateAd() {
                                     )}
                                 </Box>
 
+                                {suggestion && suggestion !== form.category && (
+                                    <Button onClick={() => setForm({...form, category: suggestion})}>
+                                        Обрати запропоновану категорію «{suggestion}»
+                                    </Button>
+                                )}
                                 <input type="file" id="ad-files" hidden multiple accept="image/*" onChange={handleFileChange} />
 
                                 <TextField
