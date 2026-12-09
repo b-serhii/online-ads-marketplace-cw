@@ -111,7 +111,7 @@ export default function CreateAd() {
                             Що продаєте?
                         </Typography>
                         <Typography variant="body2" sx={{ color: '#64748b', mb: 4 }}>
-                            Завантажте до 5 фото. Перше фото буде головним.
+                            За бажанням додайте до 5 фото. Перше фото буде головним.
                         </Typography>
 
                         <form onSubmit={handleSubmit}>
@@ -238,7 +238,7 @@ export default function CreateAd() {
                                 <Button
                                     type="submit"
                                     variant="contained"
-                                    disabled={loading || selectedFiles.length === 0}
+                                    disabled={loading}
                                     sx={{
                                         py: 2, borderRadius: '16px', fontWeight: 800, fontSize: '1rem',
                                         textTransform: 'none',

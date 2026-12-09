@@ -4,7 +4,7 @@
 ## Запуск локального стенда
 Потрібні запущений PostgreSQL 16, Python 3.12 і Node.js 24 з npm. На чистій машині створіть окрему базу командою `createdb module2_demo` під локальною роллю з правом створення баз. Усі команди далі виконуються з вихідного архіву або робочої копії.
 
-1. У backend створіть нове середовище: `python3.12 -m venv .venv-demo`. Активуйте його: `source .venv-demo/bin/activate` (Windows PowerShell: `.venv-demo\\Scripts\\Activate.ps1`). Виконайте `python -m pip install -r requirements.txt`.
+1. У backend створіть нове середовище: `python3.12 -m venv .venv-demo`. Активуйте його: `source .venv-demo/bin/activate` (Windows PowerShell: `.venv-demo\Scripts\Activate.ps1`). Виконайте `python -m pip install -r requirements.txt`.
 2. У чистому каталозі backend скопіюйте .env.demo.example у .env. У робочій копії, де файл уже існує, використовуйте окрему копію каталогу. Вкажіть DATABASE_URL у формі postgresql+asyncpg://LOGIN:PASSWORD@localhost:5432/module2_demo та власне випадкове значення JWT_SECRET.
 3. Виконайте `python demo_seed.py`, потім `python -m uvicorn app.main:app --port 8000`. Перевірте http://localhost:8000/health і відкрийте http://localhost:8000/docs.
 4. В іншому терміналі перейдіть у frontend: `npm ci`, потім `npm run dev -- --port 5173 --strictPort`. Відкрийте http://localhost:5173/marketplace. За іншої адреси API задайте VITE_API_URL перед запуском Vite і додайте адресу клієнта до CORS_ORIGINS.
@@ -15,3 +15,9 @@
 
 ## Межі версії
 Обране, коментарі, окреме блокування користувачів і керований довідник категорій залишаються вимогами наступних ітерацій. Поточна підказка спирається на точні слова. Стан товару відсутній у моделі Ad.
+
+## Контрольний показ у браузері
+1. Увійдіть через /login як seller@example.org та відкрийте /create-ad.
+2. Уведіть назву «Контрольна шафа», опис «Самовивіз» і ціну 0. Натисніть кнопку рекомендації «Дім і сад». Поле категорії має змінитися. Фотографія необов’язкова.
+3. Натисніть «Опублікувати оголошення». Після підтвердження відкриється /my-ads. Натисніть олівець на картці створеного запису, змініть ціну на 350 та збережіть її.
+4. Для повторного показу вилучіть лише створену контрольну картку. Дві початкові пропозиції залиште для перевірки пошуку.
